@@ -61,7 +61,7 @@ services:
       - dev
     depends_on:
       - clickhouse
-    restart: on-failure
+    restart: always
     environment:
       VITE_CLICKHOUSE_URL: http://localhost:8123
       VITE_CLICKHOUSE_USER: default

@@ -5,7 +5,7 @@
 services:
   openmeter:
     command: openmeter --address 0.0.0.0:8888 --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
@@ -27,7 +27,7 @@ services:
 
   sink-worker:
     command: openmeter-sink-worker --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
@@ -46,7 +46,7 @@ services:
 
   billing-worker:
     command: openmeter-billing-worker --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
