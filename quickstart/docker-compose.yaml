@@ -9,7 +9,7 @@ services:
   openmeter:
     image: ghcr.io/openmeterio/openmeter:latest
     command: openmeter --address 0.0.0.0:8888 --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
@@ -31,7 +31,7 @@ services:
   sink-worker:
     image: ghcr.io/openmeterio/openmeter:latest
     command: openmeter-sink-worker --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
@@ -51,7 +51,7 @@ services:
   balance-worker:
     image: ghcr.io/openmeterio/openmeter:latest
     command: openmeter-balance-worker --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
@@ -71,7 +71,7 @@ services:
   notification-service:
     image: ghcr.io/openmeterio/openmeter:latest
     command: openmeter-notification-service --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
@@ -89,7 +89,7 @@ services:
   billing-worker:
     image: ghcr.io/openmeterio/openmeter:latest
     command: openmeter-billing-worker --config /etc/openmeter/config.yaml
-    restart: on-failure
+    restart: always
     pull_policy: always
     depends_on:
       kafka:
@@ -107,7 +107,7 @@ services:
   openmeter-jobs:
     image: ghcr.io/openmeterio/openmeter:latest
     command: openmeter-jobs --config /etc/openmeter/config.yaml quickstart cron
-    restart: on-failure
+    restart: always
     pull_policy: never
     depends_on:
       openmeter:
